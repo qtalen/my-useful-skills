@@ -1,176 +1,177 @@
-# 思想工具箱
+# Toolbox of Ideas
 
-十一项工具，全部为产出物的设计方法服务。
-每项含：是什么、怎么用、什么时候不用。
+Eleven tools, all serving the design of the output artifacts.
+Each includes: what it is, how to use it, when not to use it.
 
-## 1. 金字塔拆解
+## 1. Pyramid decomposition
 
-**是什么**：文档分层结构——愿景（为什么）→ 打法（凭什么）→ 里程碑（这一步客户多能得到什么）
-→ 批次（两种形态：功能批=可感知的最小功能 / 地基批=钉死契约与结构形状，住 batches/）。
-上层稳定、下层多变；上层变了下层全部重写。
+**What it is**: a layered document structure—vision (why) → approach (why we can)
+→ milestones (what more the customer gets at this step)
+→ batches (two forms: feature batch = the smallest perceivable feature / foundation batch = pinning down contracts and structural shape, living in batches/).
+Upper layers are stable, lower layers change often; when an upper layer changes, all lower layers are rewritten.
 
-**怎么用**：自顶向下写，自底向上验——每个下层决策都能指到上层某条依据；
-指不到的要么是过度设计，要么是上层漏了。
-里程碑按客户价值递进切：每过一站，产品多做到一件此前做不到、能当场演示的事。
-客户指判断产品价值的人（自用产品即产品所有者）。客户感知不到的（脚手架、
-资源管线、日志）不立里程碑，归批次。
-打法层回答"产品靠什么兑现承诺"（六问之三：怎么做、为什么这样做）——愿景、
-里程碑、批次都不回答它。它住在 architecture.md，一份文件两截，各有留下的理由：
-- **打法**（黄金律、结构、关键机制）：产品对客户的承诺，用产品语言写，
-  产品所有者读得懂、判断得了
-- **执行参考**（稳定契约、技术选型）：不是金字塔的一层，是搭在打法下面的材料。
-  它在这份文件里，是因为开工的新会话只读圣经和批次计划、没有技术负责人可问——
-  不写进它一定会读的文件，每个新会话就会重新决定一遍
+**How to use**: write top-down, verify bottom-up—every lower-layer decision can point to a basis in an upper layer;
+anything that can't point to one is either over-design or something the upper layer missed.
+Milestones are cut by progressive customer value: each stop the product becomes able to do one more thing it couldn't do before, demonstrable on the spot.
+Customer means the person who judges the product's value (for self-use products, the product owner). Things the customer can't perceive (scaffolding,
+resource pipelines, logging) do not get milestones; they go to batches.
+The approach layer answers "what does the product rely on to deliver its promises" (the third of the six questions: how and why that way)—vision,
+milestones, and batches do not answer it. It lives in architecture.md; one file with two parts, each with a reason to stay:
+- **Approach** (golden rules, structure, key mechanisms): the product's promise to the customer, written in product language,
+  readable and judgeable by the product owner
+- **Execution reference** (stable contracts, technology choices): not a layer of the pyramid but material laid under the approach.
+  It is in this file because a new session starting work reads only the bible and batch plans and has no tech lead to ask—
+  if it isn't written into the file it will certainly read, every new session will decide it all over again
 
-一条内容归哪截，问：改了它，变的是产品对客户的承诺，还是只是做法？
-技术选择决定客户能不能用时升为黄金律，其余只作选型记录。
+To decide which part a piece of content belongs to, ask: if it changes, does what changes the product's promise to the customer, or just the way of doing things?
+Technology choices that determine whether the customer can use the product are promoted to golden rules; the rest are only recorded as choices.
 
-**不用**：一次性小工具/脚本项目，金字塔只剩塔尖（一份 README 即圣经）。
+**When not to use**: one-off small tool/script projects, where the pyramid is only its tip (a single README is the bible).
 
-## 2. 先验边界再定范围
+## 2. Boundaries first, then scope
 
-**是什么**：动手设计前先写"不做什么"——Non-Goals 与关键约束（平台/环境/技术前提）。
-边界划清后，可做的范围自己浮现。
+**What it is**: before starting design, write down "what not to do"—Non-Goals and key constraints (platform/environment/technical prerequisites).
+Once boundaries are clear, the doable scope emerges by itself.
 
-**怎么用**：Non-Goals 与目标同等郑重；每条边界配"防什么"
-（防的是哪类返工/失控）。
+**How to use**: Non-Goals are as serious as goals; each boundary is paired with "what it guards against"
+(which kind of rework/loss of control).
 
-**不用**：探索型项目（目标就是摸边界）——此时边界本身就是产出，写进 TBD。
+**When not to use**: exploratory projects (the goal is to probe the boundaries)—here the boundary itself is the output; write it into TBD.
 
-## 3. 黄金律思维
+## 3. Golden-rule thinking
 
-**是什么**：打法收敛为 ≤5 条黄金律，每条是**可判定的规则**而非口号。
+**What it is**: converge the approach into ≤5 golden rules, each a **judgeable rule** rather than a slogan.
 
-**怎么用**：格式 = 一句律文 + 一句"防什么"。例："编排器是确定性代码不是 LLM
-（防循环控制跑飞、消耗不可控）"。超过 5 条说明还没想清主次。
+**How to use**: format = one rule sentence + one "what it guards against". Example: "The orchestrator is deterministic code, not an LLM
+(guards against loop control running away and uncontrollable consumption)". More than 5 means the priorities aren't clear yet.
 
-**不用**：律条靠不住的领域（如视觉/文案风格）——那里用 rubric 而非律。
+**When not to use**: domains where rules can't hold (e.g., visual/copy style)—use a rubric there instead of rules.
 
-## 4. 验收画面
+## 4. Acceptance picture
 
-**是什么**：每个里程碑与批次必须能描述成"用户看到的画面"，不能只写功能清单。
-画面分三层，同形不同层：
+**What it is**: every milestone and batch must be describable as "a picture the user sees"; a feature list alone is not enough.
+Pictures have three layers, same shape, different levels:
 
-- **成功画面**（愿景）：全部做完时客户能做到什么
-- **里程碑画面**：这一站客户多能得到什么——几批合起来才成立；给客户看进度看的就是它
-- **批次画面**：这一批做出什么——一批之内就成立，是做工的验收依据
+- **Success picture** (vision): what the customer can do when everything is finished
+- **Milestone picture**: what more the customer gets at this stop—it holds only when several batches are combined; it is what the customer looks at to see progress
+- **Batch picture**: what this batch produces—it holds within a single batch and is the basis for accepting the work
 
-**怎么用**：格式 = 一句场景白描。例："'我不懂 ML 我只说愿望'→系统起草契约
-→用户批准开跑"。写不出画面 = 定义还不成立。
-一个画面归哪层，问两句：是承诺还是做工——说"客户现在能得到什么"的是里程碑画面，
-说"我们要做哪一块"的是批次画面；会随排期变吗——随排期变的是批次画面，
-不随排期变、一变就是改方向的是里程碑画面。批数不是判据，一站可以只有一批。
+**How to use**: format = one plain sentence describing a scenario. Example: "'I don't understand ML, I just state my wish' → the system drafts a contract
+→ the user approves and it starts running". If you can't write a picture, the definition doesn't hold yet.
+To decide which level a picture belongs to, ask two questions: is it a promise or the work—saying "what the customer can get now" is a milestone picture,
+saying "which piece we are going to build" is a batch picture; will it change with scheduling—what changes with scheduling is a batch picture,
+what doesn't change with scheduling and means a direction change when it does is a milestone picture. The number of batches is not a criterion; one stop may have only one batch.
 
-**不用**：内部重构/基础设施类工作——给可度量判据（地基批的可度量验收是
-应有形态而非遗憾，见工具 11）。
+**When not to use**: internal refactoring/infrastructure work—give measurable criteria (measurable acceptance for foundation batches is
+the proper form, not a regret, see tool 11).
 
-## 5. ADR 台账纪律
+## 5. ADR ledger discipline
 
-**是什么**：所有决策进台账（ADR），条目 = 决策 + 理由 + **被否备选** + 证据指针。
-活文档：修订须引用实现证据并留 superseded 链条。
+**What it is**: all decisions go into the ledger (ADR); an entry = decision + rationale + **rejected alternatives** + evidence pointer.
+Living document: revisions must cite implementation evidence and leave a superseded chain.
 
-**怎么用**：被否备选与决策同等重要——它记录"为什么不走那条路"，防止翻案时
-重新踩坑。修订旧条目只加注记不改原文。
+**How to use**: rejected alternatives are as important as the decision—they record "why we didn't take that path" and prevent stepping into the same pit
+when overturning. Revising an old entry adds a note only and does not change the original text.
 
-**不用**：纯任务级补齐（不触及契约的）不入账，避免台账变流水账。
+**When not to use**: purely task-level completions (those that don't touch contracts) are not entered, to keep the ledger from becoming an event log.
 
-## 6. 路标与地图分离
+## 6. Signpost and map separated
 
-**是什么**：AGENTS.md 是路标（每会话必读、薄、稳定、只装指针），
-设计圣经是地图（厚、活、装全部内容）。
+**What it is**: AGENTS.md is the signpost (must-read every session, thin, stable, holds only pointers);
+the design bible is the map (thick, alive, holds all content).
 
-**怎么用**：路标里出现的每个事实都必须是"指向地图的指针"；
-两处出现同一内容 = 未来某天必然打架。
+**How to use**: every fact that appears in the signpost must be "a pointer to the map";
+the same content appearing in two places = they will certainly contradict someday.
 
-**不用**：无 coding agent 的项目——路标退化为一页 README。
+**When not to use**: projects without a coding agent—the signpost degrades to a one-page README.
 
-## 7. 反向案例思维
+## 7. Reverse-case thinking
 
-**是什么**：用一个具体的"最难用户场景"试压设计——它会逼出常规讨论
-产生不了的机制。
+**What it is**: stress-test the design with a concrete "hardest user scenario"—it forces out mechanisms that ordinary discussion
+cannot produce.
 
-**怎么用**：挑一个真实、苛刻、边界清晰的场景（例：量化投资——非平稳、
-回测易自欺、反馈周期长），问"当前设计在这个场景下哪里撒谎/失效"，
-把答案变成机制写进圣经。
+**How to use**: pick a real, demanding, sharply bounded scenario (e.g., quantitative investing—non-stationary,
+backtests easily self-deceiving, long feedback cycles), ask "where does the current design lie/fail in this scenario",
+and turn the answers into mechanisms written into the bible.
 
-**不用**：场景与产品无交集时——强行套用会制造无关复杂度。
+**When not to use**: when the scenario has no intersection with the product—forcing it in creates irrelevant complexity.
 
-## 8. 变更分层路由
+## 8. Change layered routing
 
-**是什么**：产品使用期的一切反馈先归层、后动手：
+**What it is**: all feedback during product use is first classified by layer, then acted on:
 
-- **L0 实现 bug**：契约已规定、实现不符 → 直接修代码，不动文档
-- **L1 行为细节**：既有能力内未规定/有歧义 → 补契约再实现
-- **L2 能力模块**：整块功能从未设计 → 挂开放项总账，立项后走批次环
-- **L3 架构机制**：横切结构缺失 → 台账先行 → 架构增补 → 登记批次实施
-- **L4 产品方向**：影响愿景/里程碑排序 → 愿景与路线图修订 + 台账
+- **L0 implementation bug**: already specified by the contract, implementation doesn't match → fix the code directly, don't touch documents
+- **L1 behavior detail**: within existing capability but unspecified/ambiguous → complete the contract, then implement
+- **L2 capability module**: a whole feature never designed → put it in the open-items ledger; after starting the batch, go through the batch loop
+- **L3 architecture mechanism**: a cross-cutting structure is missing → ledger first → architecture addition → register a batch to implement
+- **L4 product direction**: affects vision/milestone ordering → revise vision and roadmap + ledger
 
-**怎么用**：判定口诀——某个行为（L1）/某块能力（L2）/系统骨架（L3）/要去哪（L4）；
-契约没坏只是没做到 = L0。硬规则：禁止代码先行、文档追认；顺序永远是
-决策 → 契约 → 实现。
+**How to use**: a rule of thumb for judging—some behavior (L1) / some capability (L2) / system skeleton (L3) / where we are going (L4);
+the contract is not broken, just not met = L0. Hard rule: code first and documents afterwards is forbidden; the order is always
+decision → contract → implementation.
 
-**不用**：绿地初建期（还没契约可违，一切都在设计循环内）。
+**When not to use**: greenfield bootstrap phase (no contracts to violate yet; everything is inside the design loop).
 
-## 9. 活文档纪律
+## 9. Living-document discipline
 
-**是什么**：圣经与实现同步演进的机制——批次归档回写（新契约回写架构的执行参考、新裁决上台账、
-登记行翻状态）、收口复盘（逐项核对台账、偏差入档）、TBD 显式管理（留白也是交付物）。
+**What it is**: the mechanism by which the bible evolves in sync with implementation—batch archive write-back (new contracts back to the architecture's execution reference, new decisions to the ledger,
+register rows flip status), closing retrospective (check the ledger item by item, deviations documented), explicit TBD management (a blank is also a deliverable).
 
-**怎么用**：每批次归档与里程碑收口时执行回写；平时不逐条打扰圣经。
+**How to use**: execute write-back at every batch archive and milestone close; do not bother the bible item by item during normal times.
 
-**不用**：文档失去同步且无人回读时——先修"有人读"再谈"保持新"。
+**When not to use**: when documents are out of sync and nobody reads them back—fix "someone reads it" first, then talk about "keeping it fresh".
 
-## 10. 受众六问（决策完备性检查）
+## 10. Audience six questions (decision completeness check)
 
-**是什么**：圣经的验收标准——不懂实现的产品所有者只读文档，能否回答：
+**What it is**: the bible's acceptance standard—can a product owner who doesn't understand implementation answer these by reading the documents alone:
 
-1. 目标是什么？（为谁、解决什么、成功长什么样）
-2. 会做什么、不会做什么？
-3. 怎么做、为什么这样做？（大方向 + 被否替代方案）
-4. 现在做到哪了？（里程碑 + 批次 + 真实进度）
-5. 怎么算做成？（总体成功标准 + 每步验收画面）
-6. 赌的是什么？（关键假设；押错了会怎样；为此放弃了什么）
+1. What is the goal? (for whom, solving what, what success looks like)
+2. What will it do, and what won't it do?
+3. How is it done, and why that way? (big direction + rejected alternatives)
+4. Where is it now? (milestones + batches + real progress)
+5. How is success measured? (overall success criteria + acceptance picture for each step)
+6. What is being bet on? (key assumptions; what happens if the bet is wrong; what was given up for it)
 
-**怎么用**：作为整套圣经落盘前的自检；答不全说明圣经还没写完，
-而不是"先发后补"。
+**How to use**: as a self-check before the whole bible is written to disk; failing to answer all means the bible isn't finished,
+not "ship first, fix later".
 
-**不用**：内部技术方案文档（受众是工程师，可简化；成败标准并入验收）。
+**When not to use**: internal technical proposal documents (the audience is engineers and can be simplified; success/failure criteria merge into acceptance).
 
-## 11. 批次拆解
+## 11. Batch decomposition
 
-**是什么**：金字塔的最底层——把里程碑拆成批次。批次两种形态：
-- **功能批**（默认）：用户可感知的最小功能，有独立验收画面、一次变更可完成
-- **地基批**（例外，显式标注）：新能力域开口处钉死契约/结构形状的批次——
-  产出是决策不是功能，代码只是载体
+**What it is**: the bottom layer of the pyramid—splitting milestones into batches. Batches have two forms:
+- **Feature batch** (default): the smallest user-perceivable feature, with an independent acceptance picture, completable in one change
+- **Foundation batch** (exception, explicitly marked): a batch that pins down contracts/structural shape at the opening of a new capability domain—
+  the output is decisions, not features; code is just the carrier
 
-**怎么用**：
-- 形态三分支（按序判定，保证唯一解）：
-  1. 有独立可演示画面（不借用未出生批次的能力）→ 功能批
-  2. 画面不独立 + 核心交付是契约/结构 → 地基批，过准入三问
-  3. 画面不独立 + 核心交付是内容/行为 → 拆过头信号，重议边界考虑合批
-- 功能批粒度三问——用户可感知吗？一次装得下吗？可独立验收吗？
-  "用户"含产品所有者/运营者（自用产品常态）。三问全中才算一个批次；
-  装下数周工作的大块继续拆，按"用户能演示的画面"切、不按技术层切
-- 地基批准入三问（前两问是实质判据，通不过不得立项；第三问是形式要求，
-  缺了补写而非并批）：
-  1. **返工指认**：钉的是高翻案成本的结构性形状（契约/接口/分层/血缘），
-     立项时说得出"不先钉死它，后面哪批返工"
-  2. **依据在账**：钉的决策须指到台账/architecture.md 既有条目；指不到的先补 ADR
-     （L3 路径，见工具 8）再登记——补完仍可为地基批
-  3. **显式标注**：登记与计划头行标"地基批"，验收用可度量判据，
-     不包装产品画面
-- 拆过头信号（限功能批；地基批的画面降级是应有形态，不计信号）：验收画面
-  需降级或借用才能在本批判定——mock 顶替真实能力、真验收推迟到后续批次、
-  画面借用未出生批次的能力。出现即重议边界考虑合批；降级验收若本身有回归
-  防线价值可保留，但立项时须知这是拆细的代价
-- 计划深度跟决策密度走、不跟体量走、与排期无关——地基批天然深到契约签名级，
-  高决策密度的功能批同样深
-- 想法先进开放项总账，用户说"立项"才登记为批次。登记时按一句话意图初判形态，
-  补全时确认或改标。登记顺序即执行顺序、可随时重排——远批次可只是空骨架
-- 归属与排期分离：登记时填里程碑列——这批推进哪个里程碑的验收画面（推进多个的填
-  最先用到的那个）。排期另算：属于后续里程碑的批次可提前做，插队不动归属。
-  不推进任何画面的支撑性工作（观测、配置、测试设施）留空，留空是常态不是缺漏。
-  信号：空归属批次围同一主题攒多、或某批做到了原定画面之外的事——里程碑层漏了，
-  补一行里程碑（配台账条目），不硬塞进旧里程碑
+**How to use**:
+- Form three-way branch (judge in order, ensuring a unique answer):
+  1. Has an independently demonstrable picture (without borrowing capability from unborn batches) → feature batch
+  2. Picture not independent + core deliverable is contract/structure → foundation batch, pass the three admission questions
+  3. Picture not independent + core deliverable is content/behavior → sign of over-splitting; reconsider boundaries and consider merging batches
+- Feature batch granularity three questions—can the user perceive it? does it fit in one change? can it be accepted independently?
+  "User" includes the product owner/operator (normal for self-use products). Only when all three are yes is it a batch;
+  blocks that would take weeks of work continue to be split, cut by "the picture the user can demonstrate", not by technical layer
+- Foundation batch admission three questions (the first two are substantive criteria—failing them means no batch may be started; the third is a formal requirement—
+  if missing, write it rather than merge batches):
+  1. **Rework identification**: it pins down structural shapes with high overturning cost (contract/interface/layering/lineage);
+     when starting the batch, you can say "if we don't pin it down first, which later batch will be reworked"
+  2. **Basis on the books**: the decision being pinned must point to an existing entry in the ledger/architecture.md; if it can't, add an ADR first
+     (L3 path, see tool 8) and then register—after adding, it can still be a foundation batch
+  3. **Explicit marking**: mark "foundation batch" in the register and the plan's head line; acceptance uses measurable criteria
+     and does not package a product picture
+- Over-splitting signals (limited to feature batches; picture downgrade for foundation batches is the proper form and doesn't count as a signal): the acceptance picture
+  needs downgrading or borrowing to be judged within this batch—mock substitutes for real capability, real acceptance is postponed to later batches,
+  the picture borrows capability from unborn batches. When it appears, reconsider boundaries and consider merging batches; if a downgraded acceptance itself has regression-
+  defense value it may be kept, but at batch start you must know this is the cost of over-splitting
+- Plan depth follows decision density, not volume, and is unrelated to scheduling—foundation batches are naturally deep to the contract-signature level,
+  and feature batches with high decision density are equally deep
+- Ideas first go into the open-items ledger; only when the user says "start the batch" is it registered as a batch. At registration, judge the form by the one-sentence intent,
+  and confirm or re-mark when completing. Registration order is execution order and can be rearranged at any time—far-off batches can be just empty skeletons
+- Ownership and scheduling separated: at registration, fill the milestone column—which milestone's acceptance picture this batch advances (if it advances several, fill in
+  the one used first). Scheduling is separate: batches belonging to later milestones can be done early; jumping the queue does not change ownership.
+  Support work that advances no picture (observability, configuration, test infrastructure) is left blank, and blank is the norm, not an omission.
+  Signals: several blank-ownership batches pile up around the same theme, or a batch does something beyond its planned picture—the milestone layer missed something;
+  add a milestone row (with a ledger entry), don't stuff it into an old milestone
 
-**不用**：纯文档修改、一次性小任务——直接做，不立项批次。
+**When not to use**: pure documentation edits, one-off small tasks—just do them, don't start a batch.

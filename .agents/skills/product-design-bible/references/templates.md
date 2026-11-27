@@ -1,140 +1,140 @@
-# 模板与检查单
+# Templates and Checklists
 
-## 1. 文档骨架
+## 1. Document skeletons
 
 ```
 docs/design/
-  vision.md               # 愿景：北极星、用户画像、成功画面、最难场景、Non-Goals（只放现状，历史事件入 roadmap 记录区）
-  architecture.md         # 打法（凭什么）：黄金律（≤5）、结构、关键机制；执行参考：稳定契约、技术选型（只放现状，历史事件入 roadmap 记录区）
-  decisions.md            # 决策台账（ADR 累积，见下）
-  roadmap.md              # 三个账本：里程碑表 + 批次登记表 + 开放项总账；记录节（可选，全项目唯一流水账）
-  batches/B##-<slug>.md   # 批次计划：一份批次一份文件
+  vision.md               # Vision: north star, user profiles, success picture, hardest scenario, Non-Goals (only current state; historical events go in the roadmap records section)
+  architecture.md         # Approach (why we can deliver): golden rules (≤5), structure, key mechanisms; execution reference: stable contracts, technology choices (only current state; historical events go in the roadmap records section)
+  decisions.md            # Decision ledger (cumulative ADRs, see below)
+  roadmap.md              # Three ledgers: milestone table + batch register + open-items ledger; records section (optional, the project's single event log)
+  batches/B##-<slug>.md   # Batch plan: one file per batch
 ```
 
-### vision.md 骨架
+### vision.md skeleton
 
 ```markdown
-# 愿景（vision）
-## 1. 北极星        # 一句话：为谁、解决什么、以什么方式
-## 2. 用户画像      # 谁在用、他们的替代方案、我们凭什么赢
-## 3. 成功画面      # 产品成立时的可演示场景（白描）
-## 4. 最难场景      # 反向案例：最苛刻的真实用法，设计必须扛住
-## 5. 不做什么      # Non-Goals，每条配"防什么"
-## 6. 关键约束      # 平台/环境/技术前提（阶段 1 的盘点落位于此）
+# Vision
+## 1. North star        # One sentence: for whom, solving what, in what way
+## 2. User profiles     # Who uses it, their alternatives, why we win
+## 3. Success picture   # The demonstrable scenario when the product holds up (plain description)
+## 4. Hardest scenario  # Reverse case: the most demanding real usage the design must withstand
+## 5. What we won't do   # Non-Goals, each with "what it guards against"
+## 6. Key constraints   # Platform/environment/technical prerequisites (stage 1's inventory lands here)
 ```
 
-### architecture.md 骨架
+### architecture.md skeleton
 
 ```markdown
-# 架构（architecture）
-> 产品凭什么做到承诺。§1–3（黄金律、结构、关键机制）是打法，产品所有者读这里；
-> §4–5（稳定契约、技术选型）是执行参考，给开工的会话用。
-## 1. 黄金律        # ≤5 条，每条：律文 + 防什么
-## 2. 结构         # 分层图（人能看懂的那种）+ 各层职责一句话；只写分几块、各管什么，
-                   #   数据怎么流、字段叫什么放线下
-## 3. 关键机制      # 跨层机制，每个：要解决的难题、对策
-                   # ↑ 以上是打法：产品对客户的承诺，用产品语言写
+# Architecture
+> What the product relies on to keep its promises. §1–3 (golden rules, structure, key mechanisms) are the approach; the product owner reads here;
+> §4–5 (stable contracts, technology choices) are the execution reference, for the session starting work.
+## 1. Golden rules  # ≤5, each: rule sentence + what it guards against
+## 2. Structure     # Layering diagram (the human-readable kind) + one sentence per layer's responsibility; write only how many parts and what each governs,
+                   #   how data flows and what fields are called goes offline
+## 3. Key mechanisms # Cross-layer mechanisms, each: the problem to solve, the countermeasure
+                   # ↑ The above is the approach: the product's promise to the customer, written in product language
 
----                # 分界线。改了它，变的是产品对客户的承诺 → 线上；只是做法 → 线下
+---                # Divider. If changing it changes the product's promise to the customer → above; just the way of doing it → below
 
-## 4. 稳定契约      # 跨批次稳定的接口/数据格式/协议；批次归档时回写
-## 5. 技术选型      # 表格：层 / 选型 / 备注（为什么是它）
-                   # ↑ 以上是执行参考：不是金字塔的一层，给开工的会话用（method 工具 1）
+## 4. Stable contracts # Interfaces/data formats/protocols stable across batches; written back when a batch is archived
+## 5. Technology choices # Table: layer / choice / note (why this one)
+                   # ↑ The above is the execution reference: not a layer of the pyramid, for the session starting work (method tool 1)
 ```
 
-### roadmap.md 骨架
+### roadmap.md skeleton
 
 ```markdown
-# 迭代规划（roadmap）
-## 1. 里程碑表      # 里程碑 | 主题 | 验收画面 | 依赖 | 状态
-                   # 验收画面用客户的话写：到这一站，客户能做到什么此前做不到的事
-                   # 状态按验收画面判定、不按批次进度；判定时留证据（演示了什么、测出什么数字）：
-                   #   ⬜ 未判定 | ✅ 已达成（日期 + 证据） | ❌ 未达成（日期 + 原因）
-## 2. 批次登记表    # 批次 | 里程碑 | 形态 | 一句话意图 | 依赖 | 状态 | 计划（指向 batches/B##-<slug>.md）
-                   # 里程碑列 = 归属：这批推进哪个里程碑的验收画面；
-                   #   可留空（不推进任何画面的支撑性工作），留空是常态不是缺漏
-                   # 归属与排期分离：顺序即执行顺序，可随时重排，插队不动归属；
-                   #   属于后续里程碑的批次可提前做
-                   # 状态同批次计划头行（💡/🔨/✅/⏸）；归档批次压缩为索引行（保留里程碑列与形态列）
-## 3. 开放项总账    # 会醒的东西：ID | 项 | 出处 | 说明 | 触发条件 | 状态
-                   # 状态三态：🔴 已触发（醒着，待处理：裁决/立批/关闭）/ 💤 睡眠（条件未满足）/
-                   #   ✅ 关闭（完结/失效/被搬走）；立项后行翻 ✅，说明列注 B##
-                   # 触发条件必须可判真伪：事件式（事件→动作）或时限式（时限→动作）；
-                   #   例：「真实客户端新日志到货→评估是否立批」「连续 3 批未复现→关闭」
-                   # ID 用 O-##，与 B##/D-## 同构；只给开放行与新增行发号，✅ 行不回补
-                   # 写不出触发条件的不许入账：接受型→decisions 风险表；范围型→vision Non-Goals；
-                   #   关闭项压缩为索引行移出表格（同批次归档压缩的纪律）
-## 4. 记录（可选，全项目唯一流水账）  # 事实行：日期 + 编号(B/D/O，机制类事件可无编号) + 事实 + 关键数字；
-                   # 自足，不引实现工具路径；只记里程碑级事件
-                   # （状态翻转/裁决/机制变更/归档后更正），过程细节住批次计划与实现制品；
-                   # architecture/vision 不设记录区（只放现状）；同事件重复记法可合并压缩，事实不可改写
+# Roadmap
+## 1. Milestone table   # Milestone | Theme | Acceptance picture | Dependencies | Status
+                    # Write the acceptance picture in the customer's words: at this stop, what can the customer do that it couldn't before
+                    # Status is judged by the acceptance picture, not batch progress; when judging, leave evidence (what was demonstrated, what numbers were measured):
+                    #   ⬜ not judged | ✅ achieved (date + evidence) | ❌ not achieved (date + reason)
+## 2. Batch register   # Batch | Milestone | Form | One-sentence intent | Dependencies | Status | Plan (pointing to batches/B##-<slug>.md)
+                    # Milestone column = ownership: which milestone's acceptance picture this batch advances;
+                    #   may be blank (support work that advances no picture), blank is the norm, not an omission
+                    # Ownership is separate from scheduling: order is execution order and can be rearranged at any time; jumping the queue doesn't change ownership;
+                    #   batches belonging to later milestones can be done early
+                    # Status same as the batch plan head line (💡/🔨/✅/⏸); archived batches are compressed to index rows (keeping the milestone and form columns)
+## 3. Open-items ledger # Things that can wake up: ID | Item | Source | Description | Trigger condition | Status
+                    # Three states: 🔴 triggered (awake, pending: decision/start batch/close) / 💤 sleeping (condition unmet) /
+                    #   ✅ closed (finished/invalid/moved away); after starting a batch the row flips to ✅ and the description column notes B##
+                    # Trigger conditions must be judgeable true or false: event-based (event→action) or time-based (deadline→action);
+                    #   e.g., "real client's new logs arrive→evaluate whether to start a batch", "not reproduced for 3 consecutive batches→close"
+                    # ID uses O-##, isomorphic to B##/D-##; numbers are issued only to open rows and new rows; ✅ rows are not back-filled
+                    # Anything without a writable trigger condition must not be entered: acceptance type→decisions risk table; scope type→vision Non-Goals;
+                    #   closed items are compressed to index rows and removed from the table (same discipline as batch archive compression)
+## 4. Records (optional, the project's single event log)  # Fact rows: date + number (B/D/O, mechanism events may have no number) + fact + key numbers;
+                    # self-contained, no implementation tool paths; record only milestone-level events
+                    # (status flips/decisions/mechanism changes/post-archive corrections); process details live in batch plans and implementation artifacts;
+                    # architecture/vision have no records section (only current state); repeated recordings of the same event may be merged and compressed, facts must not be rewritten
 ```
 
-### 批次计划骨架（batches/B##-<slug>.md）
+### Batch plan skeleton (batches/B##-<slug>.md)
 
 ```markdown
-# B## <slug> —— <一句话意图>
-> 状态：💡已登记 | 🔨进行中 | ✅已归档 <日期> | ⏸暂缓
-> 形态：功能批 | 地基批（钉死：<决策>，依据见 §4）  # 地基批必填；登记时初判、补全时确认
+# B## <slug> —— <one-sentence intent>
+> Status: 💡 registered | 🔨 in progress | ✅ archived <date> | ⏸ on hold
+> Form: feature batch | foundation batch (pinned: <decision>, basis see §4)  # mandatory for foundation batches; judged at registration, confirmed at completion
 
-## 1. 验收画面      # 一句场景白描——用户验收的依据（地基批改为可度量判据，见 method 工具 11）
-## 2. 边界          # 本批不做什么（指向圣经 Non-Goals）
-## 3. 实施要点      # 讨论裁决：涉及模块/契约、参数定值、边界行为、被否方案
-## 4. 依赖与关联    # 前置批次、相关决策编号（D-##）
-## 5. 记录          # 随发生追加：裁决、补全、验收结论、归档附注
+## 1. Acceptance picture  # One plain sentence describing a scenario—the basis for user acceptance (foundation batches change to measurable criteria, see method tool 11)
+## 2. Boundaries          # What this batch does not do (pointing to bible Non-Goals)
+## 3. Implementation points # Discussion decisions: modules/contracts involved, fixed parameter values, boundary behavior, rejected options
+## 4. Dependencies and relations # Prerequisite batches, related decision numbers (D-##)
+## 5. Records             # Appended as they happen: decisions, completions, acceptance conclusions, archive notes
 ```
 
-## 2. ADR 条目格式
+## 2. ADR entry format
 
 ```markdown
-### D-<编号> <标题>
-<日期> · active | superseded by D-<编号>
-决策：<一句话可判定的决策内容；多项时用 a/b/c 子项>
-理由：<为什么；最好引用实现证据或反向案例>
-备选：<被否掉的方案及否决理由>
-核对：<（收口复盘时追加）落实状态与证据指针；偏差如实记录>
+### D-<number> <title>
+<date> · active | superseded by D-<number>
+Decision: <one-sentence judgeable decision content; use a/b/c sub-items when there are several>
+Rationale: <why; preferably cite implementation evidence or a reverse case>
+Alternatives: <rejected options and reasons for rejection>
+Review: <(appended at closing retrospective) implementation status and evidence pointer; record deviations truthfully>
 ```
 
-superseded 链条：被修订的条目**不改写原文**，只在头部标注
-`superseded by D-<新编号>`，新条目须引用旧条目与实现证据。
+Superseded chain: a revised entry **does not rewrite the original text**; only mark at its head
+`superseded by D-<new number>`, and the new entry must cite the old entry and implementation evidence.
 
-## 3. 检查单
+## 3. Checklist
 
-**设计期 0 意图澄清**
-- [ ] 北极星三问有答案（用户是谁/成功画面/最难场景）
-- [ ] 用户口头确认愿景方向
+**Design phase 0 Intent clarification**
+- [ ] The three north-star questions are answered (who the user is / success picture / hardest scenario)
+- [ ] The user verbally confirms the vision direction
 
-**设计期 1 先验边界**
-- [ ] Non-Goals 清单非空，每条配"防什么"
-- [ ] 关键约束（平台/环境/技术前提）成文于 vision「关键约束」节
+**Design phase 1 A-priori boundaries**
+- [ ] Non-Goals list is non-empty, each with "what it guards against"
+- [ ] Key constraints (platform/environment/technical prerequisites) are written in the vision "Key constraints" section
 
-**设计期 2 金字塔落盘**
-- [ ] `docs/design/` 骨架存在（四文档 + `batches/` 目录）
-- [ ] 黄金律 ≤5 条，每条可判定且配"防什么"
-- [ ] decisions.md 已开张（≥1 条 ADR）
-- [ ] 每份文件落盘前经用户过目
+**Design phase 2 Pyramid on disk**
+- [ ] `docs/design/` skeleton exists (four documents + `batches/` directory)
+- [ ] Golden rules ≤5, each judgeable and paired with "what it guards against"
+- [ ] decisions.md is open (≥1 ADR)
+- [ ] Every file is reviewed by the user before being written to disk
 
-**设计期 3 深化**
-- [ ] 六问逐条有可验证答案（目标是什么 / 会做什么不会做什么 / 怎么做为什么这样做 /
-      现在做到哪 / 怎么算做成 / 赌的是什么）
-- [ ] 每档里程碑有可演示画面或可度量判据
-- [ ] 首批批次已登记且各有验收画面
-- [ ] architecture.md 分两截：打法用直白的产品语言写，实现细节都在分界线以下
-- [ ] 圣经用直白的话写成：常人读得懂，没有另起的"通俗版"；术语有解释，条件、阈值、参数一个不少（写作纪律 2）
-- [ ] TBD 带关闭条件（何时、以什么判据关闭）
+**Design phase 3 Deepening**
+- [ ] Each of the six questions has a verifiable answer (what the goal is / what it will and won't do / how and why that way /
+      where it stands now / how success is measured / what is being bet on)
+- [ ] Each milestone has a demonstrable picture or measurable criteria
+- [ ] The first batches are registered and each has an acceptance picture
+- [ ] architecture.md is in two parts: the approach written in plain product language, all implementation details below the divider
+- [ ] The bible is written in plain language: an ordinary person can understand it, with no separate "plain-language version"; terms are explained, and conditions, thresholds, parameters are all present (writing discipline 2)
+- [ ] TBD has closing conditions (when and by what criteria it is closed)
 
-**批次环**
-- [ ] 登记即建档：`B##-<slug>.md` 存在（五节可空）、登记表有行，里程碑列已填或明确留空
-- [ ] 登记前扫总账：已触发 🔴 项已清空或显式改期（skill 纪律 8）
-- [ ] 形态已标（功能批/地基批）；地基批过准入三问——返工指认说得出口、依据在账（method 工具 11）
-- [ ] 讨论裁决已落进批次计划（未落盘的裁决对新会话不存在）；开工前探索结论已入 §3/§5
-- [ ] 验收画面可演示或可度量、无借用（不依赖未出生批次的能力；确需降级验收的已注明代价）
-- [ ] 归档七件套：计划冻结只追加、登记行翻 ✅ 压索引（保留里程碑列与形态列）、新契约回写 architecture、
-      新裁决入台账、遗留转开放项总账（带可判真伪的触发条件）、扫总账（已触发项处理/改期/升级）、
-      判定里程碑（名下已无未归档批次者，对照验收画面判定：✅ 达成留证据 / ❌ 未达成写原因）
+**Batch loop**
+- [ ] Registration creates the file: `B##-<slug>.md` exists (five sections may be empty), the register has a row, the milestone column is filled or explicitly left blank
+- [ ] Sweep the ledger before registration: already-triggered 🔴 items are cleared or explicitly rescheduled (skill discipline 8)
+- [ ] Form is marked (feature batch/foundation batch); foundation batches pass the three admission questions—rework identification can be stated, basis is on the books (method tool 11)
+- [ ] Discussion decisions are written into the batch plan (decisions not on disk don't exist for a new session); pre-work exploration conclusions are in §3/§5
+- [ ] The acceptance picture is demonstrable or measurable, with no borrowing (not depending on capability from unborn batches; any necessary downgraded acceptance has its cost noted)
+- [ ] Archive seven-piece set: plan frozen and only appended, register row flips to ✅ and compressed to an index (keeping milestone and form columns), new contracts written back to architecture,
+      new decisions to the ledger, leftovers moved to the open-items ledger (with trigger conditions that can be judged true or false), ledger swept (triggered items handled/rescheduled/escalated),
+      milestones judged (those with no unarchived batches left are judged against the acceptance picture: ✅ achieved with evidence / ❌ not achieved with reason)
 
-**收口复盘**
-- [ ] 台账逐项核对并加注（落实/偏差/open）
-- [ ] 契约级新裁定作为新 ADR 入账
-- [ ] 遗留转开放项总账（每项带可判真伪的触发条件）
-- [ ] 里程碑状态标记更新
+**Closing retrospective**
+- [ ] Ledger checked item by item with notes (done/deviated/open)
+- [ ] New contract-level rulings entered as new ADRs
+- [ ] Leftovers moved to the open-items ledger (each with a trigger condition that can be judged true or false)
+- [ ] Milestone status markers updated
